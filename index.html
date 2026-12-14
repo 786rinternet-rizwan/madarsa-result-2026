@@ -38,53 +38,29 @@
   .student-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border-bottom: 1px solid #e0e6da; font-size: 13px; }
   .badge-rank { background: #1b5e20; color: #ffd54f; padding: 2px 7px; border-radius: 4px; font-size: 11px; font-weight: 700; margin-left: 5px; }
   .btn-del { background: #dc3545; color: #fff; padding: 4px 8px; font-size: 11px; border-radius: 4px; }
-
-  /* BIG CONFIRMATION POPUP MODAL */
   .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.65); z-index: 9999; justify-content: center; align-items: center; padding: 16px; }
-  .modal-box { background: #fff; border: 4px solid #1b5e20; border-radius: 16px; max-width: 380px; width: 100%; padding: 24px 18px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3); animation: popIn 0.2s ease-out; }
-  @keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .modal-box { background: #fff; border: 4px solid #1b5e20; border-radius: 16px; max-width: 380px; width: 100%; padding: 24px 18px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
   .modal-icon { font-size: 54px; line-height: 1; margin-bottom: 10px; }
   .modal-title { font-size: 22px; font-weight: 900; color: #1b5e20; margin: 0 0 8px; }
   .modal-msg { font-size: 14px; color: #333; margin: 0 0 18px; line-height: 1.5; }
   .modal-btn { background: #1b5e20; color: #fff; width: 100%; padding: 13px; font-size: 16px; border-radius: 10px; }
-
-  /* PRINT AREA & A4 DUAL CARD LAYOUT */
   #printArea { display: none; }
-  @page {
-    size: A4 portrait;
-    margin: 0;
-  }
+  @page { size: A4 portrait; margin: 0; }
   @media print {
     html, body { background: #fff; padding: 0; margin: 0; width: 210mm; }
     .container, .modal-overlay { display: none !important; }
     #printArea { display: block !important; width: 210mm; margin: 0; }
     .a4-page { width: 210mm; height: 296mm; page-break-after: always; display: flex; flex-direction: column; justify-content: space-between; padding: 3mm 4mm; box-sizing: border-box; }
     .cut-line { border-top: 1.5px dashed #777; text-align: right; font-size: 11px; color: #555; margin: 0; height: 2mm; line-height: 1px; }
-    
-    .result-card {
-      position: relative;
-      width: 202mm;
-      height: 142mm;
-      overflow: hidden;
-    }
-    .card-bg-img {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-    }
+    .result-card { position: relative; width: 202mm; height: 142mm; overflow: hidden; }
+    .card-bg-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
     .rc-text { position: absolute; font-weight: 700; color: #111; font-size: 10.5pt; z-index: 2; }
-    /* Exact Student Info Positions */
     .pos-name { top: 53.0mm; left: 57mm; }
     .pos-reg { top: 57.6mm; left: 57mm; }
     .pos-batch { top: 62.2mm; left: 57mm; }
     .pos-father { top: 53.0mm; left: 131mm; }
     .pos-darja { top: 57.6mm; left: 131mm; }
     .pos-date { top: 62.2mm; left: 131mm; }
-
-    /* Exact Marks Table Positions */
     .pos-table { position: absolute; top: 73.6mm; left: 36.5mm; width: 109.5mm; border-collapse: collapse; z-index: 2; }
     .pos-table td { height: 5.15mm; font-size: 9.8pt; font-weight: 700; color: #111; padding: 0 3px; line-height: 1; }
     .col-sub { width: 41.5mm; text-align: left; }
@@ -92,41 +68,23 @@
     .col-obt { width: 24.5mm; text-align: center; }
     .col-sts { width: 22.0mm; text-align: center; }
     .row-total td { color: #ffd54f !important; font-size: 9.8pt; height: 5.5mm; }
-
-    /* Exact Bottom Details Positions */
     .pos-grade { top: 112.2mm; left: 61mm; font-size: 10pt; }
     .pos-promoted { top: 116.8mm; left: 64mm; font-size: 10pt; }
     .pos-remarks { top: 121.4mm; left: 46mm; font-size: 10pt; }
-
-    /* Stamp & Rank Badge */
-    .pos-stamp {
-      position: absolute; top: 75mm; right: 20mm; z-index: 2;
-      border: 2.5px solid #1b5e20; color: #1b5e20;
-      padding: 4px 10px; border-radius: 50%;
-      font-weight: 900; font-size: 12pt; text-align: center;
-      transform: rotate(-12deg); background: rgba(255,255,255,0.88);
-    }
+    .pos-stamp { position: absolute; top: 75mm; right: 20mm; z-index: 2; border: 2.5px solid #1b5e20; color: #1b5e20; padding: 4px 10px; border-radius: 50%; font-weight: 900; font-size: 12pt; text-align: center; transform: rotate(-12deg); background: rgba(255,255,255,0.88); }
     .pos-stamp.fail { border-color: #b71c1c; color: #b71c1c; }
-
-    .pos-rank {
-      position: absolute; top: 98mm; right: 18mm; z-index: 2;
-      background: #1b5e20; border: 2px solid #c5a059;
-      color: #ffd54f; padding: 5px 11px; border-radius: 12px;
-      text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-    }
+    .pos-rank { position: absolute; top: 98mm; right: 18mm; z-index: 2; background: #1b5e20; border: 2px solid #c5a059; color: #ffd54f; padding: 5px 11px; border-radius: 12px; text-align: center; }
     .pos-rank .r-title { font-size: 11pt; font-weight: 900; display: block; }
     .pos-rank .r-cat { font-size: 8pt; color: #fff; font-weight: 700; display: block; }
   }
 </style>
 </head>
 <body>
-
 <div class="container">
   <div class="header-box">
     <h2>GARIB NAWAZ ISLAMIC CENTRE WA SUNNI MASJID-E-SHARIF</h2>
     <p>Rehan Baug, Near Mesco School, Kausa, Mumbra, Dist. Thane - 400612</p>
   </div>
-
   <div class="grid-2">
     <div class="field"><label>Student Name *</label><input type="text" id="stName" placeholder="Enter Student Name"></div>
     <div class="field"><label>Father's Name *</label><input type="text" id="stFather" placeholder="Enter Father's Name"></div>
@@ -145,29 +103,10 @@
     </div>
     <div class="field"><label>Exam Date</label><input type="date" id="stDate"></div>
   </div>
-
   <table class="marks-table">
-    <thead>
-      <tr>
-        <th style="width:45px;">Sr.</th>
-        <th>Subject</th>
-        <th style="width:65px;">Max</th>
-        <th style="width:95px;">Obtained</th>
-      </tr>
-    </thead>
+    <thead><tr><th style="width:45px;">Sr.</th><th>Subject</th><th style="width:65px;">Max</th><th style="width:95px;">Obtained</th></tr></thead>
     <tbody>
-      <tr>
-        <td>1</td>
-        <td>
-          <select id="sub1Book">
-            <option value="Qaida">Qaida</option>
-            <option value="Amma Para">Amma Para</option>
-            <option value="Quran Sharif">Quran Sharif</option>
-          </select>
-        </td>
-        <td>100</td>
-        <td><input type="number" id="m1" min="0" max="100" oninput="capAndCalc(this)"></td>
-      </tr>
+      <tr><td>1</td><td><select id="sub1Book"><option value="Qaida">Qaida</option><option value="Amma Para">Amma Para</option><option value="Quran Sharif">Quran Sharif</option></select></td><td>100</td><td><input type="number" id="m1" min="0" max="100" oninput="capAndCalc(this)"></td></tr>
       <tr><td>2</td><td>Hifz-e-Surah</td><td>100</td><td><input type="number" id="m2" min="0" max="100" oninput="capAndCalc(this)"></td></tr>
       <tr><td>3</td><td>Deeniyat</td><td>100</td><td><input type="number" id="m3" min="0" max="100" oninput="capAndCalc(this)"></td></tr>
       <tr><td>4</td><td>Urdu</td><td>100</td><td><input type="number" id="m4" min="0" max="100" oninput="capAndCalc(this)"></td></tr>
@@ -175,31 +114,23 @@
       <tr><td>6</td><td>Masnoon Duayein</td><td>100</td><td><input type="number" id="m6" min="0" max="100" oninput="capAndCalc(this)"></td></tr>
     </tbody>
   </table>
-
   <div class="live-result-bar">
-    <div class="live-stats">
-      Total: <strong id="liveTotal">0</strong> / 600 &nbsp;|&nbsp; <strong id="livePerc">0%</strong><br>
-      Division: <strong id="liveGrade">Failed (Below 33 in Subject)</strong>
-    </div>
+    <div class="live-stats">Total: <strong id="liveTotal">0</strong> / 600 &nbsp;|&nbsp; <strong id="livePerc">0%</strong><br>Division: <strong id="liveGrade">Failed (Below 33 in Subject)</strong></div>
     <div class="stamp-preview stamp-fail" id="liveStamp">FAILED</div>
   </div>
-
   <div class="grid-2">
     <div class="field"><label>Promoted To Darja</label><input type="text" id="stPromoted" placeholder="Next Class (Optional)"></div>
     <div class="field"><label>Teacher Remarks</label><input type="text" id="stRemarks" placeholder="e.g. MashaAllah / Keep it up"></div>
   </div>
-
   <div class="btn-row">
     <button class="btn-save" id="saveBtn" onclick="saveStudent()">+ Save to Sheet</button>
     <button class="btn-sync" onclick="loadFromSheet()">↻ Refresh List</button>
   </div>
-  <button class="btn-print" id="printBtn" onclick="printResults()">🖨️ Print / Save PDF (<span id="countBadge">0</span> Cards)</button>
-
+  <button class="btn-print" onclick="printResults()">🖨️ Print / Save PDF (<span id="countBadge">0</span> Cards)</button>
   <div class="backup-bar">
     <span>📱 Mobile Auto-Backup: <strong id="localCount">0</strong> Saved</span>
     <button class="btn-backup" onclick="downloadMobileCSV()">⬇ Download My Backup (Excel/CSV)</button>
   </div>
-
   <div class="filter-box">
     <div class="grid-2" style="margin-bottom:8px;">
       <div class="field">
@@ -227,79 +158,57 @@
     <div id="studentList"><small style="color:#666;">Loading records from Google Sheet...</small></div>
   </div>
 </div>
-
-<!-- BIG CONFIRMATION POPUP -->
 <div class="modal-overlay" id="confirmModal">
   <div class="modal-box">
     <div class="modal-icon" id="modalIcon">✅</div>
     <h3 class="modal-title" id="modalTitle">Saved Successfully!</h3>
-    <p class="modal-msg" id="modalMsg">Entry saved to Mobile & Google Sheet.</p>
+    <p class="modal-msg" id="modalMsg">Entry saved.</p>
     <button class="modal-btn" onclick="closeModal()">OK / Next Entry</button>
   </div>
 </div>
-
 <div id="printArea"></div>
-
 <script>
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwnYgMVcWsQZm5P-j-Sso35iDbdUMSXJRLeVBemtNKxCkImcknsDfMwiMaLWflcOAov/exec";
 const LOCAL_KEY = "madarsa_2026_mobile_backup_v1";
-
 document.getElementById('stDate').valueAsDate = new Date();
 let students = [];
 let cachedCardDataUrl = null;
 
-// Pre-compress card-bg.png into fast JPEG DataURL so Android PDF never drops it
 function preloadCardTemplate() {
   const img = new Image();
   img.crossOrigin = "anonymous";
   img.onload = function() {
     try {
-      const canvas = document.createElement("canvas");
-      canvas.width = 1600;
-      canvas.height = 1125;
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      cachedCardDataUrl = canvas.toDataURL("image/jpeg", 0.88);
-    } catch (e) {
-      cachedCardDataUrl = "card-bg.png";
-    }
+      const c = document.createElement("canvas");
+      c.width = 1600; c.height = 1125;
+      c.getContext("2d").drawImage(img, 0, 0, 1600, 1125);
+      cachedCardDataUrl = c.toDataURL("image/jpeg", 0.88);
+    } catch (e) { cachedCardDataUrl = "card-bg.png"; }
   };
   img.src = "card-bg.png?v=" + Date.now();
 }
 
 function getLocalRecords() {
-  try { return JSON.parse(localStorage.getItem(LOCAL_KEY)) || []; }
-  catch (e) { return []; }
+  try { return JSON.parse(localStorage.getItem(LOCAL_KEY)) || []; } catch (e) { return []; }
 }
-
-function saveToLocalStorage(record) {
-  const list = getLocalRecords();
-  list.push(record);
+function saveToLocalStorage(rec) {
+  const list = getLocalRecords(); list.push(rec);
   localStorage.setItem(LOCAL_KEY, JSON.stringify(list));
   updateLocalBadge();
 }
-
-function updateLocalBadge() {
-  document.getElementById('localCount').innerText = getLocalRecords().length;
-}
+function updateLocalBadge() { document.getElementById('localCount').innerText = getLocalRecords().length; }
 
 function playSuccessFeedback() {
-  if (navigator.vibrate) {
-    navigator.vibrate([120, 60, 180]);
-  }
+  if (navigator.vibrate) navigator.vibrate([120, 60, 180]);
   try {
     const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(660, ctx.currentTime);
+    const osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.type = "sine"; osc.frequency.setValueAtTime(660, ctx.currentTime);
     osc.frequency.setValueAtTime(880, ctx.currentTime + 0.12);
     gain.gain.setValueAtTime(0.25, ctx.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start();
-    osc.stop(ctx.currentTime + 0.35);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + 0.35);
   } catch (e) {}
 }
 
@@ -309,24 +218,18 @@ function showPopup(icon, title, msg) {
   document.getElementById('modalMsg').innerHTML = msg;
   document.getElementById('confirmModal').style.display = 'flex';
 }
-
-function closeModal() {
-  document.getElementById('confirmModal').style.display = 'none';
-}
+function closeModal() { document.getElementById('confirmModal').style.display = 'none'; }
 
 function capAndCalc(el) {
   let v = parseFloat(el.value);
-  if (v > 100) { el.value = 100; }
-  if (v < 0) { el.value = 0; }
+  if (v > 100) el.value = 100;
+  if (v < 0) el.value = 0;
   calcResult();
 }
 
 function evaluateResult(marks) {
   let total = 0, ok = true;
-  for (let m of marks) {
-    total += m;
-    if (m < 33) ok = false;
-  }
+  for (let m of marks) { total += m; if (m < 33) ok = false; }
   const perc = parseFloat(((total / 600) * 100).toFixed(1));
   if (!ok || perc < 33) return { total, perc, grade: "Failed (Below 33 in Subject)", pass: false };
   if (perc >= 75) return { total, perc, grade: "Distinction (First Division 75%+)", pass: true };
@@ -337,9 +240,7 @@ function evaluateResult(marks) {
 
 function calcResult() {
   const marks = [];
-  for (let i = 1; i <= 6; i++) {
-    marks.push(parseFloat(document.getElementById('m' + i).value) || 0);
-  }
+  for (let i = 1; i <= 6; i++) marks.push(parseFloat(document.getElementById('m' + i).value) || 0);
   const r = evaluateResult(marks);
   document.getElementById('liveTotal').innerText = r.total;
   document.getElementById('livePerc').innerText = r.perc + '%';
@@ -351,18 +252,12 @@ function calcResult() {
 
 function assignCategoryRanks(list) {
   const groups = { "Qaida": [], "Amma Para": [], "Quran Sharif": [] };
-  list.forEach(s => {
-    s.rank = "";
-    const cat = s.book || "Qaida";
-    if (s.pass && groups[cat]) {
-      groups[cat].push(s);
-    }
-  });
+  list.forEach(s => { s.rank = ""; const cat = s.book || "Qaida"; if (s.pass && groups[cat]) groups[cat].push(s); });
   Object.keys(groups).forEach(cat => {
     const sorted = groups[cat].sort((a, b) => b.total - a.total);
-    const uniqTotals = [...new Set(sorted.map(s => s.total))];
+    const uniq = [...new Set(sorted.map(s => s.total))];
     sorted.forEach(s => {
-      const pos = uniqTotals.indexOf(s.total);
+      const pos = uniq.indexOf(s.total);
       if (pos === 0) s.rank = "1st RANK";
       else if (pos === 1) s.rank = "2nd RANK";
       else if (pos === 2) s.rank = "3rd RANK";
@@ -373,11 +268,7 @@ function assignCategoryRanks(list) {
 function getFilteredStudents() {
   const bf = document.getElementById('batchFilter').value;
   const kf = document.getElementById('bookFilter').value;
-  return students.filter(s => {
-    const matchBatch = (bf === "ALL" || s.batch === bf);
-    const matchBook = (kf === "ALL" || (s.book || "Qaida") === kf);
-    return matchBatch && matchBook;
-  });
+  return students.filter(s => (bf === "ALL" || s.batch === bf) && (kf === "ALL" || (s.book || "Qaida") === kf));
 }
 
 function renderList() {
@@ -385,47 +276,105 @@ function renderList() {
   const filtered = getFilteredStudents();
   document.getElementById('countBadge').innerText = filtered.length;
   const box = document.getElementById('studentList');
-  if (filtered.length === 0) {
-    box.innerHTML = '<small style="color:#666;">Is filter mein koi record nahi mila.</small>';
-    return;
-  }
+  if (filtered.length === 0) { box.innerHTML = '<small style="color:#666;">Is filter mein koi record nahi mila.</small>'; return; }
   box.innerHTML = filtered.map(s => `
     <div class="student-item">
-      <div>
-        <strong>${s.name}</strong> (Roll: ${s.reg}) • <span style="color:#1b5e20;font-weight:700;">${s.book}</span>
-        ${s.rank ? `<span class="badge-rank">${s.rank}</span>` : ''}<br>
-        <small style="color:#555;">Batch: ${s.batch} | Total: ${s.total}/600 (${s.perc}%) | ${s.pass ? 'PASSED' : 'FAILED'}</small>
-      </div>
+      <div><strong>${s.name}</strong> (Roll: ${s.reg}) • <span style="color:#1b5e20;font-weight:700;">${s.book}</span>${s.rank ? `<span class="badge-rank">${s.rank}</span>` : ''}<br>
+      <small style="color:#555;">Batch: ${s.batch} | Total: ${s.total}/600 (${s.perc}%) | ${s.pass ? 'PASSED' : 'FAILED'}</small></div>
       <button class="btn-del" onclick="deleteStudent(${s.row})">Delete</button>
-    </div>
-  `).join('');
+    </div>`).join('');
 }
 
 async function loadFromSheet() {
   const box = document.getElementById('studentList');
   box.innerHTML = '<small style="color:#666;">Syncing with Google Sheet...</small>';
-  try {
-    const res = await fetch(SCRIPT_URL);
-    students = await res.json();
-    renderList();
-  } catch (e) {
-    box.innerHTML = '<small style="color:#c62828;font-weight:700;">Sync error. Tap Refresh List.</small>';
-  }
+  try { const res = await fetch(SCRIPT_URL); students = await res.json(); renderList(); }
+  catch (e) { box.innerHTML = '<small style="color:#c62828;font-weight:700;">Sync error. Tap Refresh List.</small>'; }
 }
 
 async function saveStudent() {
   const name = document.getElementById('stName').value.trim();
   const father = document.getElementById('stFather').value.trim();
   const reg = document.getElementById('stReg').value.trim();
-  if (!name || !father || !reg) {
-    alert("Student Name, Father's Name aur Roll No bharna zaroori hai!");
-    return;
-  }
+  if (!name || !father || !reg) { alert("Student Name, Father's Name aur Roll No bharna zaroori hai!"); return; }
   const marks = [];
-  for (let i = 1; i <= 6; i++) {
-    marks.push(parseFloat(document.getElementById('m' + i).value) || 0);
-  }
+  for (let i = 1; i <= 6; i++) marks.push(parseFloat(document.getElementById('m' + i).value) || 0);
   const r = evaluateResult(marks);
   const rawDate = document.getElementById('stDate').value;
-  let fmtDate = rawDate;
-  if (rawDate && rawDate.includes
+  let fmtDate = rawDate && rawDate.includes('-') ? rawDate.split('-').reverse().join('-') : rawDate;
+  const payload = {
+    action: "save", entryId: "ID_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+    name, father, reg, darja: document.getElementById('stDarja').value.trim(),
+    batch: document.getElementById('stBatch').value, date: fmtDate,
+    book: document.getElementById('sub1Book').value, marks, total: r.total, perc: r.perc,
+    pass: r.pass, grade: r.grade, promoted: document.getElementById('stPromoted').value.trim(),
+    remarks: document.getElementById('stRemarks').value.trim() || "MashaAllah, keep it up."
+  };
+  saveToLocalStorage(payload);
+  const btn = document.getElementById('saveBtn'); btn.innerText = "Saving..."; btn.disabled = true;
+  try {
+    await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(payload) });
+    ['stName','stFather','stReg','stDarja','stPromoted','stRemarks','m1','m2','m3','m4','m5','m6'].forEach(id => document.getElementById(id).value = '');
+    calcResult(); playSuccessFeedback();
+    showPopup("✅", "Saved Successfully!", `<strong>${name}</strong> (Roll: ${reg})<br>Kitaab: <strong>${payload.book}</strong> | Total: <strong>${r.total}/600</strong>`);
+    await loadFromSheet();
+  } catch (e) {
+    playSuccessFeedback();
+    showPopup("⚠️", "Saved in Mobile Only!", `<strong>${name}</strong> mobile mein save ho gaya hai, par internet slow hone se Google Sheet mein nahi gaya.`);
+  } finally { btn.innerText = "+ Save to Sheet"; btn.disabled = false; }
+}
+
+function downloadMobileCSV() {
+  const list = getLocalRecords();
+  if (list.length === 0) { alert("Abhi tak is mobile par koi record save nahi hua hai."); return; }
+  const headers = ["Entry ID","Student Name","Father Name","Roll No","Darja","Batch","Exam Date","Kitaab","Sub1 Marks","Hifz-e-Surah","Deeniyat","Urdu","Makhraj","Masnoon Duayein","Total","Percentage","Status","Grade","Promoted To","Remarks"];
+  const rows = list.map(s => [s.entryId,s.name,s.father,s.reg,s.darja,s.batch,s.date,s.book,s.marks[0],s.marks[1],s.marks[2],s.marks[3],s.marks[4],s.marks[5],s.total,s.perc,s.pass?"PASSED":"FAILED",s.grade,s.promoted,s.remarks].map(v => `"${String(v||'').replace(/"/g,'""')}"`).join(","));
+  const link = document.createElement("a");
+  link.href = encodeURI("data:text/csv;charset=utf-8," + [headers.join(","), ...rows].join("\n"));
+  link.download = "Madarsa_Mobile_Backup_" + new Date().toISOString().slice(0,10) + ".csv";
+  document.body.appendChild(link); link.click(); document.body.removeChild(link);
+}
+
+async function deleteStudent(row) {
+  if (!confirm("Kya aap is student ka record Google Sheet se delete karna chahte hain?")) return;
+  try { await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "delete", row }) }); await loadFromSheet(); }
+  catch (e) { alert("Delete karne mein error aaya."); }
+}
+
+function buildCardHTML(s, bgSrc) {
+  const subs = [s.book || "Qaida", "Hifz-e-Surah", "Deeniyat", "Urdu", "Makhraj", "Masnoon Duayein"];
+  const rowsHTML = subs.map((subName, idx) => {
+    const m = s.marks[idx] || 0;
+    return `<tr><td class="col-sub">${subName}</td><td class="col-max">100</td><td class="col-obt">${m}</td><td class="col-sts">${m >= 33 ? "PASS" : "FAIL"}</td></tr>`;
+  }).join('');
+  return `<div class="result-card"><img src="${bgSrc}" class="card-bg-img" alt="">
+    <div class="rc-text pos-name">${s.name}</div><div class="rc-text pos-reg">${s.reg}</div><div class="rc-text pos-batch">${s.batch}</div>
+    <div class="rc-text pos-father">${s.father}</div><div class="rc-text pos-darja">${s.darja}</div><div class="rc-text pos-date">${s.date}</div>
+    <table class="pos-table">${rowsHTML}<tr class="row-total"><td class="col-sub"></td><td class="col-max">600</td><td class="col-obt">${s.total} (${s.perc}%)</td><td class="col-sts">${s.pass ? 'PASSED' : 'FAILED'}</td></tr></table>
+    <div class="rc-text pos-grade">${s.grade}</div><div class="rc-text pos-promoted">${s.promoted}</div><div class="rc-text pos-remarks">${s.remarks}</div>
+    <div class="pos-stamp ${s.pass ? '' : 'fail'}">${s.pass ? 'PASSED' : 'FAILED'}</div>
+    ${s.rank ? `<div class="pos-rank"><span class="r-title">${s.rank}</span><span class="r-cat">${s.book} (Overall)</span></div>` : ''}</div>`;
+}
+
+function printResults() {
+  assignCategoryRanks(students);
+  const list = getFilteredStudents();
+  if (list.length === 0) { alert("Print karne ke liye koi student record nahi hai!"); return; }
+  const bgSrc = cachedCardDataUrl || "card-bg.png";
+  let html = '';
+  for (let i = 0; i < list.length; i += 2) {
+    html += `<div class="a4-page">` + buildCardHTML(list[i], bgSrc);
+    if (list[i + 1]) html += `<div class="cut-line">✂----------------------------------------------------------------------------------------------------</div>` + buildCardHTML(list[i + 1], bgSrc);
+    html += `</div>`;
+  }
+  document.getElementById('printArea').innerHTML = html;
+  setTimeout(() => { window.print(); }, 250);
+}
+
+preloadCardTemplate();
+updateLocalBadge();
+loadFromSheet();
+</script>
+</body>
+</html>
+<!-- END OF FILE -->
