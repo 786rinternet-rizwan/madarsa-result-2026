@@ -193,7 +193,7 @@
     <button class="btn-save" id="saveBtn" onclick="saveStudent()">+ Save to Sheet</button>
     <button class="btn-sync" onclick="loadFromSheet()">↻ Refresh List</button>
   </div>
-  <button class="btn-print" onclick="printResults()">🖨️ Print / Save PDF (<span id="countBadge">0</span> Cards)</button>
+  <button class="btn-print" id="printBtn" onclick="printResults()">🖨️ Print / Save PDF (<span id="countBadge">0</span> Cards)</button>
 
   <div class="backup-bar">
     <span>📱 Mobile Auto-Backup: <strong id="localCount">0</strong> Saved</span>
@@ -246,6 +246,26 @@ const LOCAL_KEY = "madarsa_2026_mobile_backup_v1";
 
 document.getElementById('stDate').valueAsDate = new Date();
 let students = [];
+let cachedCardDataUrl = null;
+
+// Pre-compress card-bg.png into fast JPEG DataURL so Android PDF never drops it
+function preloadCardTemplate() {
+  const img = new Image();
+  img.crossOrigin = "anonymous";
+  img.onload = function() {
+    try {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1600;
+      canvas.height = 1125;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      cachedCardDataUrl = canvas.toDataURL("image/jpeg", 0.88);
+    } catch (e) {
+      cachedCardDataUrl = "card-bg.png";
+    }
+  };
+  img.src = "card-bg.png?v=" + Date.now();
+}
 
 function getLocalRecords() {
   try { return JSON.parse(localStorage.getItem(LOCAL_KEY)) || []; }
@@ -408,151 +428,4 @@ async function saveStudent() {
   const r = evaluateResult(marks);
   const rawDate = document.getElementById('stDate').value;
   let fmtDate = rawDate;
-  if (rawDate && rawDate.includes('-')) {
-    const [y, m, d] = rawDate.split('-');
-    fmtDate = `${d}-${m}-${y}`;
-  }
-  const entryId = "ID_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
-  const payload = {
-    action: "save",
-    entryId,
-    name,
-    father,
-    reg,
-    darja: document.getElementById('stDarja').value.trim(),
-    batch: document.getElementById('stBatch').value,
-    date: fmtDate,
-    book: document.getElementById('sub1Book').value,
-    marks,
-    total: r.total,
-    perc: r.perc,
-    pass: r.pass,
-    grade: r.grade,
-    promoted: document.getElementById('stPromoted').value.trim(),
-    remarks: document.getElementById('stRemarks').value.trim() || "MashaAllah, keep it up."
-  };
-
-  saveToLocalStorage(payload);
-
-  const btn = document.getElementById('saveBtn');
-  btn.innerText = "Saving...";
-  btn.disabled = true;
-
-  try {
-    await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(payload) });
-    ['stName','stFather','stReg','stDarja','stPromoted','stRemarks','m1','m2','m3','m4','m5','m6'].forEach(id => document.getElementById(id).value = '');
-    calcResult();
-    playSuccessFeedback();
-    showPopup("✅", "Saved Successfully!", `<strong>${name}</strong> (Roll: ${reg})<br>Kitaab: <strong>${payload.book}</strong> | Total: <strong>${r.total}/600</strong><br><small style="color:#1b5e20;">Mobile aur Google Sheet dono mein save ho gaya!</small>`);
-    await loadFromSheet();
-  } catch (e) {
-    playSuccessFeedback();
-    showPopup("⚠️", "Saved in Mobile Only!", `<strong>${name}</strong> aapke mobile mein safe save ho gaya hai, par internet slow hone se Google Sheet mein nahi gaya. Internet check karke dubara save karein ya backup CSV bhejein.`);
-  } finally {
-    btn.innerText = "+ Save to Sheet";
-    btn.disabled = false;
-  }
-}
-
-function downloadMobileCSV() {
-  const list = getLocalRecords();
-  if (list.length === 0) {
-    alert("Abhi tak is mobile par koi record save nahi hua hai.");
-    return;
-  }
-  const headers = ["Entry ID","Student Name","Father Name","Roll No","Darja","Batch","Exam Date","Kitaab","Sub1 Marks","Hifz-e-Surah","Deeniyat","Urdu","Makhraj","Masnoon Duayein","Total","Percentage","Status","Grade","Promoted To","Remarks"];
-  const rows = list.map(s => [
-    s.entryId, s.name, s.father, s.reg, s.darja, s.batch, s.date, s.book,
-    s.marks[0], s.marks[1], s.marks[2], s.marks[3], s.marks[4], s.marks[5],
-    s.total, s.perc, s.pass ? "PASSED" : "FAILED", s.grade, s.promoted, s.remarks
-  ].map(val => `"${String(val || '').replace(/"/g, '""')}"`).join(","));
-
-  const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows].join("\n");
-  const link = document.createElement("a");
-  link.setAttribute("href", encodeURI(csvContent));
-  link.setAttribute("download", "Madarsa_Mobile_Backup_" + new Date().toISOString().slice(0,10) + ".csv");
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-}
-
-async function deleteStudent(row) {
-  if (!confirm("Kya aap is student ka record Google Sheet se delete karna chahte hain?")) return;
-  try {
-    await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "delete", row }) });
-    await loadFromSheet();
-  } catch (e) {
-    alert("Delete karne mein error aaya.");
-  }
-}
-
-function buildCardHTML(s) {
-  const subs = [s.book || "Qaida", "Hifz-e-Surah", "Deeniyat", "Urdu", "Makhraj", "Masnoon Duayein"];
-  const rowsHTML = subs.map((subName, idx) => {
-    const m = s.marks[idx] || 0;
-    const sts = m >= 33 ? "PASS" : "FAIL";
-    return `<tr>
-      <td class="col-sub">${subName}</td>
-      <td class="col-max">100</td>
-      <td class="col-obt">${m}</td>
-      <td class="col-sts">${sts}</td>
-    </tr>`;
-  }).join('');
-
-  return `
-    <div class="result-card">
-      <img src="card-bg.png" class="card-bg-img" alt="">
-      <div class="rc-text pos-name">${s.name}</div>
-      <div class="rc-text pos-reg">${s.reg}</div>
-      <div class="rc-text pos-batch">${s.batch}</div>
-      <div class="rc-text pos-father">${s.father}</div>
-      <div class="rc-text pos-darja">${s.darja}</div>
-      <div class="rc-text pos-date">${s.date}</div>
-
-      <table class="pos-table">
-        ${rowsHTML}
-        <tr class="row-total">
-          <td class="col-sub"></td>
-          <td class="col-max">600</td>
-          <td class="col-obt">${s.total} (${s.perc}%)</td>
-          <td class="col-sts">${s.pass ? 'PASSED' : 'FAILED'}</td>
-        </tr>
-      </table>
-
-      <div class="rc-text pos-grade">${s.grade}</div>
-      <div class="rc-text pos-promoted">${s.promoted}</div>
-      <div class="rc-text pos-remarks">${s.remarks}</div>
-
-      <div class="pos-stamp ${s.pass ? '' : 'fail'}">${s.pass ? 'PASSED' : 'FAILED'}</div>
-      ${s.rank ? `<div class="pos-rank"><span class="r-title">${s.rank}</span><span class="r-cat">${s.book} (Overall)</span></div>` : ''}
-    </div>
-  `;
-}
-
-function printResults() {
-  assignCategoryRanks(students);
-  const list = getFilteredStudents();
-  if (list.length === 0) {
-    alert("Print karne ke liye koi student record nahi hai!");
-    return;
-  }
-  const printArea = document.getElementById('printArea');
-  let html = '';
-  for (let i = 0; i < list.length; i += 2) {
-    html += `<div class="a4-page">`;
-    html += buildCardHTML(list[i]);
-    if (list[i + 1]) {
-      html += `<div class="cut-line">✂----------------------------------------------------------------------------------------------------</div>`;
-      html += buildCardHTML(list[i + 1]);
-    }
-    html += `</div>`;
-  }
-  printArea.innerHTML = html;
-  window.print();
-}
-
-updateLocalBadge();
-loadFromSheet();
-</script>
-</body>
-</html>
+  if (rawDate && rawDate.includes
