@@ -44,6 +44,7 @@
   .modal-title { font-size: 22px; font-weight: 900; color: #1b5e20; margin: 0 0 8px; }
   .modal-msg { font-size: 14px; color: #333; margin: 0 0 18px; line-height: 1.5; }
   .modal-btn { background: #1b5e20; color: #fff; width: 100%; padding: 13px; font-size: 16px; border-radius: 10px; }
+
   #printArea { display: none; }
   @page { size: A4 portrait; margin: 0; }
   @media print {
@@ -52,30 +53,98 @@
     #printArea { display: block !important; width: 210mm; margin: 0; }
     .a4-page { width: 210mm; height: 296mm; page-break-after: always; display: flex; flex-direction: column; justify-content: space-between; padding: 3mm 4mm; box-sizing: border-box; }
     .cut-line { border-top: 1.5px dashed #777; text-align: right; font-size: 11px; color: #555; margin: 0; height: 2mm; line-height: 1px; }
+
     .result-card { position: relative; width: 202mm; height: 142mm; overflow: hidden; }
     .card-bg-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
-    .rc-text { position: absolute; font-weight: 700; color: #111; font-size: 10.5pt; z-index: 2; }
-    .pos-name { top: 53.0mm; left: 57mm; }
-    .pos-reg { top: 57.6mm; left: 57mm; }
-    .pos-batch { top: 62.2mm; left: 57mm; }
-    .pos-father { top: 53.0mm; left: 131mm; }
-    .pos-darja { top: 57.6mm; left: 131mm; }
-    .pos-date { top: 62.2mm; left: 131mm; }
-    .pos-table { position: absolute; top: 73.6mm; left: 36.5mm; width: 109.5mm; border-collapse: collapse; z-index: 2; }
-    .pos-table td { height: 5.15mm; font-size: 9.8pt; font-weight: 700; color: #111; padding: 0 3px; line-height: 1; }
-    .col-sub { width: 41.5mm; text-align: left; }
-    .col-max { width: 21.5mm; text-align: center; }
-    .col-obt { width: 24.5mm; text-align: center; }
-    .col-sts { width: 22.0mm; text-align: center; }
-    .row-total td { color: #ffd54f !important; font-size: 9.8pt; height: 5.5mm; }
-    .pos-grade { top: 112.2mm; left: 61mm; font-size: 10pt; }
-    .pos-promoted { top: 116.8mm; left: 64mm; font-size: 10pt; }
-    .pos-remarks { top: 121.4mm; left: 46mm; font-size: 10pt; }
-    .pos-stamp { position: absolute; top: 75mm; right: 20mm; z-index: 2; border: 2.5px solid #1b5e20; color: #1b5e20; padding: 4px 10px; border-radius: 50%; font-weight: 900; font-size: 12pt; text-align: center; transform: rotate(-12deg); background: rgba(255,255,255,0.88); }
-    .pos-stamp.fail { border-color: #b71c1c; color: #b71c1c; }
-    .pos-rank { position: absolute; top: 98mm; right: 18mm; z-index: 2; background: #1b5e20; border: 2px solid #c5a059; color: #ffd54f; padding: 5px 11px; border-radius: 12px; text-align: center; }
-    .pos-rank .r-title { font-size: 11pt; font-weight: 900; display: block; }
-    .pos-rank .r-cat { font-size: 8pt; color: #fff; font-weight: 700; display: block; }
+
+    /* Student Details Alignment for New Card */
+    .rc-text { position: absolute; font-weight: 700; color: #111; font-size: 10.4pt; z-index: 2; }
+    .pos-name { top: 46.8mm; left: 48.5mm; }
+    .pos-reg { top: 51.6mm; left: 48.5mm; }
+    .pos-batch { top: 56.4mm; left: 48.5mm; }
+    .pos-father { top: 46.8mm; left: 133.5mm; }
+    .pos-darja { top: 51.6mm; left: 133.5mm; }
+    .pos-date { top: 56.4mm; left: 133.5mm; }
+
+    /* Marks Table Alignment (Includes 100 & 600 uniformly) */
+    .pos-table { position: absolute; top: 70.6mm; left: 26.2mm; width: 128.4mm; border-collapse: collapse; z-index: 2; }
+    .pos-table td { height: 5.38mm; font-size: 9.8pt; font-weight: 700; color: #111; padding: 0 4px; line-height: 1; }
+    .col-sub { width: 49.5mm; text-align: left; }
+    .col-max { width: 23.6mm; text-align: center; }
+    .col-obt { width: 27.6mm; text-align: center; }
+    .col-sts { width: 27.7mm; text-align: center; }
+    .row-total td { color: #ffd54f !important; font-size: 9.8pt; height: 5.8mm; padding-top: 1px; }
+
+    /* Bottom Details Alignment */
+    .pos-grade { top: 111.0mm; left: 41.5mm; font-size: 9.8pt; }
+    .pos-promoted { top: 111.0mm; left: 124.5mm; font-size: 9.8pt; }
+    .pos-remarks { top: 116.4mm; left: 31.0mm; font-size: 9.8pt; }
+
+    /* Premium Dual-Ring Royal Official Seal */
+    .royal-seal {
+      position: absolute;
+      top: 63.5mm;
+      right: 11.5mm;
+      width: 31mm;
+      height: 31mm;
+      border-radius: 50%;
+      border: 2.2px solid #1b5e20;
+      background: rgba(255, 255, 255, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: rotate(-11deg);
+      z-index: 3;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.14);
+    }
+    .royal-seal-inner {
+      width: 27.2mm;
+      height: 27.2mm;
+      border-radius: 50%;
+      border: 1.3px dashed #c5a059;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1mm;
+    }
+    .seal-top { font-size: 5.5pt; font-weight: 800; letter-spacing: 0.7px; color: #b28738; text-transform: uppercase; }
+    .seal-main {
+      font-size: 11.5pt;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      color: #1b5e20;
+      border-top: 1.5px solid #1b5e20;
+      border-bottom: 1.5px solid #1b5e20;
+      padding: 1.5px 4px;
+      margin: 1.5px 0;
+    }
+    .seal-bot { font-size: 5.5pt; font-weight: 800; color: #1b5e20; letter-spacing: 0.5px; }
+
+    .royal-seal.fail { border-color: #b71c1c; }
+    .royal-seal.fail .royal-seal-inner { border-color: #b71c1c; }
+    .royal-seal.fail .seal-top,
+    .royal-seal.fail .seal-bot { color: #b71c1c; }
+    .royal-seal.fail .seal-main { color: #b71c1c; border-color: #b71c1c; }
+
+    /* Premium Gold-Trimmed Medal Rank Badge */
+    .royal-rank {
+      position: absolute;
+      top: 97.5mm;
+      right: 11.0mm;
+      width: 32mm;
+      background: linear-gradient(135deg, #1b5e20 0%, #124116 100%);
+      border: 2px solid #d4af37;
+      border-radius: 8px;
+      padding: 3.5px 4px;
+      text-align: center;
+      z-index: 3;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.22);
+    }
+    .royal-rank .r-crown { font-size: 7.5pt; color: #ffd54f; line-height: 1; display: block; }
+    .royal-rank .r-title { font-size: 10.5pt; font-weight: 900; color: #ffd54f; letter-spacing: 0.4px; display: block; line-height: 1.15; }
+    .royal-rank .r-cat { font-size: 6.8pt; font-weight: 700; color: #ffffff; display: block; border-top: 0.8px solid rgba(212,175,55,0.6); margin-top: 1.5px; padding-top: 1.5px; }
   }
 </style>
 </head>
@@ -182,7 +251,7 @@ function preloadCardTemplate() {
       const c = document.createElement("canvas");
       c.width = 1600; c.height = 1125;
       c.getContext("2d").drawImage(img, 0, 0, 1600, 1125);
-      cachedCardDataUrl = c.toDataURL("image/jpeg", 0.88);
+      cachedCardDataUrl = c.toDataURL("image/jpeg", 0.90);
     } catch (e) { cachedCardDataUrl = "card-bg.png"; }
   };
   img.src = "card-bg.png?v=" + Date.now();
@@ -345,15 +414,51 @@ function buildCardHTML(s, bgSrc) {
   const subs = [s.book || "Qaida", "Hifz-e-Surah", "Deeniyat", "Urdu", "Makhraj", "Masnoon Duayein"];
   const rowsHTML = subs.map((subName, idx) => {
     const m = s.marks[idx] || 0;
-    return `<tr><td class="col-sub">${subName}</td><td class="col-max">100</td><td class="col-obt">${m}</td><td class="col-sts">${m >= 33 ? "PASS" : "FAIL"}</td></tr>`;
+    const displaySub = (idx === 0) ? subName : "";
+    return `<tr>
+      <td class="col-sub">${displaySub}</td>
+      <td class="col-max">100</td>
+      <td class="col-obt">${m}</td>
+      <td class="col-sts">${m >= 33 ? "PASS" : "FAIL"}</td>
+    </tr>`;
   }).join('');
+
   return `<div class="result-card"><img src="${bgSrc}" class="card-bg-img" alt="">
-    <div class="rc-text pos-name">${s.name}</div><div class="rc-text pos-reg">${s.reg}</div><div class="rc-text pos-batch">${s.batch}</div>
-    <div class="rc-text pos-father">${s.father}</div><div class="rc-text pos-darja">${s.darja}</div><div class="rc-text pos-date">${s.date}</div>
-    <table class="pos-table">${rowsHTML}<tr class="row-total"><td class="col-sub"></td><td class="col-max">600</td><td class="col-obt">${s.total} (${s.perc}%)</td><td class="col-sts">${s.pass ? 'PASSED' : 'FAILED'}</td></tr></table>
-    <div class="rc-text pos-grade">${s.grade}</div><div class="rc-text pos-promoted">${s.promoted}</div><div class="rc-text pos-remarks">${s.remarks}</div>
-    <div class="pos-stamp ${s.pass ? '' : 'fail'}">${s.pass ? 'PASSED' : 'FAILED'}</div>
-    ${s.rank ? `<div class="pos-rank"><span class="r-title">${s.rank}</span><span class="r-cat">${s.book} (Overall)</span></div>` : ''}</div>`;
+    <div class="rc-text pos-name">${s.name}</div>
+    <div class="rc-text pos-reg">${s.reg}</div>
+    <div class="rc-text pos-batch">${s.batch}</div>
+    <div class="rc-text pos-father">${s.father}</div>
+    <div class="rc-text pos-darja">${s.darja}</div>
+    <div class="rc-text pos-date">${s.date}</div>
+
+    <table class="pos-table">
+      ${rowsHTML}
+      <tr class="row-total">
+        <td class="col-sub"></td>
+        <td class="col-max">600</td>
+        <td class="col-obt">${s.total} (${s.perc}%)</td>
+        <td class="col-sts">${s.pass ? 'PASSED' : 'FAILED'}</td>
+      </tr>
+    </table>
+
+    <div class="rc-text pos-grade">${s.grade}</div>
+    <div class="rc-text pos-promoted">${s.promoted}</div>
+    <div class="rc-text pos-remarks">${s.remarks}</div>
+
+    <div class="royal-seal ${s.pass ? '' : 'fail'}">
+      <div class="royal-seal-inner">
+        <span class="seal-top">★ OFFICIAL RESULT ★</span>
+        <span class="seal-main">${s.pass ? 'PASSED' : 'FAILED'}</span>
+        <span class="seal-bot">EXAM 2026</span>
+      </div>
+    </div>
+
+    ${s.rank ? `<div class="royal-rank">
+      <span class="r-crown">★ MERIT POSITION ★</span>
+      <span class="r-title">${s.rank}</span>
+      <span class="r-cat">${s.book} (Overall)</span>
+    </div>` : ''}
+  </div>`;
 }
 
 function printResults() {
