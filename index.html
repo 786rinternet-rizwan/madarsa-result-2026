@@ -50,17 +50,21 @@
 
   /* PRINT AREA & A4 DUAL CARD LAYOUT */
   #printArea { display: none; }
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
   @media print {
-    body { background: #fff; padding: 0; margin: 0; }
+    html, body { background: #fff; padding: 0; margin: 0; width: 210mm; }
     .container, .modal-overlay { display: none !important; }
-    #printArea { display: block !important; width: 210mm; margin: 0 auto; }
-    .a4-page { width: 210mm; height: 297mm; page-break-after: always; display: flex; flex-direction: column; justify-content: space-between; padding: 3mm 4mm; box-sizing: border-box; }
-    .cut-line { border-top: 1.5px dashed #777; text-align: right; font-size: 12px; color: #555; margin: 1mm 0; height: 3mm; line-height: 1px; }
+    #printArea { display: block !important; width: 210mm; margin: 0; }
+    .a4-page { width: 210mm; height: 296mm; page-break-after: always; display: flex; flex-direction: column; justify-content: space-between; padding: 3mm 4mm; box-sizing: border-box; }
+    .cut-line { border-top: 1.5px dashed #777; text-align: right; font-size: 11px; color: #555; margin: 0; height: 2mm; line-height: 1px; }
     
     .result-card {
       position: relative;
       width: 202mm;
-      height: 141mm;
+      height: 142mm;
       overflow: hidden;
     }
     .card-bg-img {
@@ -71,43 +75,47 @@
       height: 100%;
       z-index: 0;
     }
-    .rc-text { position: absolute; font-weight: 700; color: #111; font-size: 11.2pt; z-index: 2; }
-    .pos-name { top: 47.0mm; left: 46mm; }
-    .pos-reg { top: 52.1mm; left: 46mm; }
-    .pos-batch { top: 57.2mm; left: 46mm; }
-    .pos-father { top: 47.0mm; left: 128mm; }
-    .pos-darja { top: 52.1mm; left: 128mm; }
-    .pos-date { top: 57.2mm; left: 128mm; }
+    .rc-text { position: absolute; font-weight: 700; color: #111; font-size: 10.5pt; z-index: 2; }
+    /* Exact Student Info Positions */
+    .pos-name { top: 53.0mm; left: 57mm; }
+    .pos-reg { top: 57.6mm; left: 57mm; }
+    .pos-batch { top: 62.2mm; left: 57mm; }
+    .pos-father { top: 53.0mm; left: 131mm; }
+    .pos-darja { top: 57.6mm; left: 131mm; }
+    .pos-date { top: 62.2mm; left: 131mm; }
 
-    .pos-table { position: absolute; top: 65.4mm; left: 24.5mm; width: 121.5mm; border-collapse: collapse; z-index: 2; }
-    .pos-table td { height: 5.55mm; font-size: 10.2pt; font-weight: 700; color: #111; padding: 0 4px; }
-    .col-sub { width: 52mm; text-align: left; }
-    .col-max { width: 21mm; text-align: center; }
-    .col-obt { width: 25mm; text-align: center; }
-    .col-sts { width: 23.5mm; text-align: center; }
-    .row-total td { color: #fff !important; font-size: 10.2pt; padding-top: 1px; }
+    /* Exact Marks Table Positions */
+    .pos-table { position: absolute; top: 73.6mm; left: 36.5mm; width: 109.5mm; border-collapse: collapse; z-index: 2; }
+    .pos-table td { height: 5.15mm; font-size: 9.8pt; font-weight: 700; color: #111; padding: 0 3px; line-height: 1; }
+    .col-sub { width: 41.5mm; text-align: left; }
+    .col-max { width: 21.5mm; text-align: center; }
+    .col-obt { width: 24.5mm; text-align: center; }
+    .col-sts { width: 22.0mm; text-align: center; }
+    .row-total td { color: #ffd54f !important; font-size: 9.8pt; height: 5.5mm; }
 
-    .pos-grade { top: 109.0mm; left: 53mm; font-size: 10.2pt; }
-    .pos-promoted { top: 114.0mm; left: 57mm; font-size: 10.2pt; }
-    .pos-remarks { top: 119.0mm; left: 43mm; font-size: 10.2pt; }
+    /* Exact Bottom Details Positions */
+    .pos-grade { top: 112.2mm; left: 61mm; font-size: 10pt; }
+    .pos-promoted { top: 116.8mm; left: 64mm; font-size: 10pt; }
+    .pos-remarks { top: 121.4mm; left: 46mm; font-size: 10pt; }
 
+    /* Stamp & Rank Badge */
     .pos-stamp {
-      position: absolute; top: 71mm; right: 20mm; z-index: 2;
+      position: absolute; top: 75mm; right: 20mm; z-index: 2;
       border: 2.5px solid #1b5e20; color: #1b5e20;
       padding: 4px 10px; border-radius: 50%;
-      font-weight: 900; font-size: 12.5pt; text-align: center;
-      transform: rotate(-12deg); background: rgba(255,255,255,0.85);
+      font-weight: 900; font-size: 12pt; text-align: center;
+      transform: rotate(-12deg); background: rgba(255,255,255,0.88);
     }
     .pos-stamp.fail { border-color: #b71c1c; color: #b71c1c; }
 
     .pos-rank {
-      position: absolute; top: 96mm; right: 18mm; z-index: 2;
+      position: absolute; top: 98mm; right: 18mm; z-index: 2;
       background: #1b5e20; border: 2px solid #c5a059;
       color: #ffd54f; padding: 5px 11px; border-radius: 12px;
       text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.2);
     }
-    .pos-rank .r-title { font-size: 11.5pt; font-weight: 900; display: block; }
-    .pos-rank .r-cat { font-size: 8.2pt; color: #fff; font-weight: 700; display: block; }
+    .pos-rank .r-title { font-size: 11pt; font-weight: 900; display: block; }
+    .pos-rank .r-cat { font-size: 8pt; color: #fff; font-weight: 700; display: block; }
   }
 </style>
 </head>
