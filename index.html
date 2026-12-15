@@ -8,9 +8,12 @@
   * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
   body { background: #f3f5f0; margin: 0; padding: 12px; color: #1a2e1a; }
   .container { max-width: 720px; margin: auto; background: #fff; border: 2px solid #1b5e20; border-radius: 10px; padding: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
-  .header-box { text-align: center; border-bottom: 2px solid #c5a059; padding-bottom: 10px; margin-bottom: 14px; }
+  .header-box { text-align: center; border-bottom: 2px solid #c5a059; padding-bottom: 10px; margin-bottom: 12px; }
   .header-box h2 { margin: 0; color: #1b5e20; font-size: 17px; }
   .header-box p { margin: 4px 0 0; font-size: 12px; color: #555; }
+  .teacher-bar { background: #e8f5e9; border: 2px solid #1b5e20; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .teacher-bar label { font-size: 12px; font-weight: 800; color: #1b5e20; text-transform: uppercase; }
+  .teacher-bar select { padding: 7px 10px; border: 1.5px solid #1b5e20; border-radius: 6px; font-size: 14px; font-weight: 800; color: #1b5e20; background: #fff; min-width: 175px; }
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
   @media (max-width: 500px) { .grid-2 { grid-template-columns: 1fr; } }
   .field label { display: block; font-size: 11px; font-weight: 700; color: #1b5e20; margin-bottom: 3px; text-transform: uppercase; }
@@ -31,12 +34,18 @@
   .btn-save { background: #1b5e20; color: #fff; font-size: 15px; }
   .btn-sync { background: #b28738; color: #fff; }
   .btn-print { width: 100%; background: #0d6efd; color: #fff; font-size: 15px; margin-bottom: 10px; }
+  .pending-bar { display: none; background: #fff3cd; border: 2px solid #d39e00; border-radius: 8px; padding: 10px; margin-bottom: 10px; justify-content: space-between; align-items: center; gap: 8px; }
+  .pending-bar span { font-size: 12px; font-weight: 800; color: #856404; }
+  .btn-pending-sync { background: #d9534f; color: #fff; padding: 7px 12px; font-size: 12px; border-radius: 6px; }
   .backup-bar { background: #eef6ee; border: 1.5px dashed #1b5e20; border-radius: 8px; padding: 10px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
   .backup-bar span { font-size: 12px; font-weight: 700; color: #1b5e20; }
   .btn-backup { background: #2e7d32; color: #fff; padding: 7px 12px; font-size: 12px; border-radius: 6px; }
   .filter-box { background: #f1f5ed; padding: 12px; border-radius: 8px; border: 1px solid #c8d4be; margin-bottom: 12px; }
+  .list-summary { font-size: 12px; font-weight: 800; color: #1b5e20; margin-bottom: 8px; padding: 5px 8px; background: #e3eee0; border-radius: 5px; }
   .student-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border-bottom: 1px solid #e0e6da; font-size: 13px; }
+  .sr-pill { display: inline-block; background: #1b5e20; color: #fff; font-weight: 800; font-size: 11px; padding: 1px 6px; border-radius: 4px; margin-right: 5px; }
   .badge-rank { background: #1b5e20; color: #ffd54f; padding: 2px 7px; border-radius: 4px; font-size: 11px; font-weight: 700; margin-left: 5px; }
+  .badge-teacher { background: #e0e0e0; color: #333; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; margin-left: 4px; }
   .btn-del { background: #dc3545; color: #fff; padding: 4px 8px; font-size: 11px; border-radius: 4px; }
   .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.65); z-index: 9999; justify-content: center; align-items: center; padding: 16px; }
   .modal-box { background: #fff; border: 4px solid #1b5e20; border-radius: 16px; max-width: 380px; width: 100%; padding: 24px 18px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
@@ -73,14 +82,15 @@
     .col-max { width: 23.6mm; text-align: center; }
     .col-obt { width: 27.6mm; text-align: center; }
     .col-sts { width: 27.7mm; text-align: center; }
+    .sts-fail { color: #c62828 !important; font-weight: 900 !important; }
     .row-total td { color: #ffffff !important; font-weight: 900 !important; font-size: 10pt; height: 5.8mm; padding-top: 1px; text-shadow: 0 1px 1px rgba(0,0,0,0.4); }
+    .total-fail { color: #ff8a80 !important; font-weight: 900 !important; }
 
     /* Bottom Details Alignment */
     .pos-grade { top: 111.0mm; left: 41.5mm; font-size: 9.8pt; }
-    .pos-promoted { top: 111.0mm; left: 124.5mm; font-size: 9.8pt; }
-    .pos-remarks { top: 116.4mm; left: 31.0mm; font-size: 9.2pt; max-width: 158mm; white-space: nowrap; overflow: hidden; }
+    .pos-remarks { top: 116.4mm; left: 31.0mm; font-size: 8.9pt; max-width: 158mm; white-space: nowrap; overflow: hidden; }
 
-    /* SVG Royal Stamp & Medal Positioning */
+    /* SVG Royal Stamp & Medal Positioning (Only for PASSED students) */
     .svg-seal-box {
       position: absolute;
       top: 62.5mm;
@@ -107,11 +117,31 @@
     <h2>GARIB NAWAZ ISLAMIC CENTRE WA SUNNI MASJID-E-SHARIF</h2>
     <p>Rehan Baug, Near Mesco School, Kausa, Mumbra, Dist. Thane - 400612</p>
   </div>
+
+  <div class="teacher-bar">
+    <label for="teacherSelect">👤 Entry By (Apna ID Chunein):</label>
+    <select id="teacherSelect" onchange="onTeacherChange()">
+      <option value="Hafiz 1">Hafiz 1</option>
+      <option value="Hafiz 2">Hafiz 2</option>
+      <option value="Hafiz 3">Hafiz 3</option>
+      <option value="Hafiz 4">Hafiz 4</option>
+      <option value="Hafiz 5">Hafiz 5</option>
+      <option value="ALL">All Teachers (Admin)</option>
+    </select>
+  </div>
+
   <div class="grid-2">
     <div class="field"><label>Student Name *</label><input type="text" id="stName" placeholder="Enter Student Name"></div>
     <div class="field"><label>Father's Name *</label><input type="text" id="stFather" placeholder="Enter Father's Name"></div>
     <div class="field"><label>Reg. / Roll No *</label><input type="text" id="stReg" placeholder="e.g. 104"></div>
-    <div class="field"><label>Darja (Class)</label><input type="text" id="stDarja" placeholder="e.g. Nazirah / Class II"></div>
+    <div class="field">
+      <label>Darja (Class)</label>
+      <select id="stDarja">
+        <option value="Awwal">Awwal</option>
+        <option value="Duwam">Duwam</option>
+        <option value="Suwam">Suwam</option>
+      </select>
+    </div>
     <div class="field">
       <label>Batch Timing</label>
       <select id="stBatch">
@@ -140,13 +170,17 @@
     <div class="live-stats">Total: <strong id="liveTotal">0</strong> / 600 &nbsp;|&nbsp; <strong id="livePerc">0%</strong><br>Division: <strong id="liveGrade">Failed (Below 33 in Subject)</strong></div>
     <div class="stamp-preview stamp-fail" id="liveStamp">FAILED</div>
   </div>
-  <div class="grid-2">
-    <div class="field"><label>Promoted To Darja</label><input type="text" id="stPromoted" placeholder="Next Class (Optional)"></div>
-    <div class="field"><label>Teacher Remarks (Khali chhodein toh auto aayega)</label><input type="text" id="stRemarks" placeholder="Optional - Auto Roman remark set hai"></div>
+  <div class="field" style="margin-bottom:10px;">
+    <label>Teacher Remarks (Khali chhodein toh auto Roman remark aayega)</label>
+    <input type="text" id="stRemarks" placeholder="Optional - Auto Roman remark set hai">
   </div>
   <div class="btn-row">
     <button class="btn-save" id="saveBtn" onclick="saveStudent()">+ Save to Sheet</button>
     <button class="btn-sync" onclick="loadFromSheet()">↻ Refresh List</button>
+  </div>
+  <div class="pending-bar" id="pendingBar">
+    <span>⚠️ <strong id="pendingCount">0</strong> Entry Google Sheet mein bhejna baaki hai!</span>
+    <button class="btn-pending-sync" id="syncPendingBtn" onclick="syncPendingRecords()">⬆ Sync Pending Now</button>
   </div>
   <button class="btn-print" onclick="printResults()">🖨️ Print / Save PDF (<span id="countBadge">0</span> Cards)</button>
   <div class="backup-bar">
@@ -177,6 +211,7 @@
         </select>
       </div>
     </div>
+    <div class="list-summary" id="listSummary">Loading records...</div>
     <div id="studentList"><small style="color:#666;">Loading records from Google Sheet...</small></div>
   </div>
 </div>
@@ -190,11 +225,23 @@
 </div>
 <div id="printArea"></div>
 <script>
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwnYgMVcWsQZm5P-j-Sso35iDbdUMSXJRLeVBemtNKxCkImcknsDfMwiMaLWflcOAov/exec";
-const LOCAL_KEY = "madarsa_2026_mobile_backup_v1";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwVDs_XD5h5UGr19L_FvGDc0bvA6kwtm61DxmkVEvcD0qBBZ62WqsHk4c7JJOqh_fDT/exec";
+const LOCAL_KEY = "madarsa_2026_mobile_backup_v2";
+const PENDING_KEY = "madarsa_2026_pending_queue_v2";
+const TEACHER_KEY = "madarsa_2026_selected_teacher";
 document.getElementById('stDate').valueAsDate = new Date();
 let students = [];
 let cachedCardDataUrl = null;
+
+function initTeacherSelection() {
+  const saved = localStorage.getItem(TEACHER_KEY);
+  if (saved) document.getElementById('teacherSelect').value = saved;
+}
+function onTeacherChange() {
+  const val = document.getElementById('teacherSelect').value;
+  localStorage.setItem(TEACHER_KEY, val);
+  renderList();
+}
 
 function preloadCardTemplate() {
   const img = new Image();
@@ -219,6 +266,24 @@ function saveToLocalStorage(rec) {
   updateLocalBadge();
 }
 function updateLocalBadge() { document.getElementById('localCount').innerText = getLocalRecords().length; }
+
+function getPendingQueue() {
+  try { return JSON.parse(localStorage.getItem(PENDING_KEY)) || []; } catch (e) { return []; }
+}
+function setPendingQueue(q) {
+  localStorage.setItem(PENDING_KEY, JSON.stringify(q));
+  updatePendingBar();
+}
+function updatePendingBar() {
+  const q = getPendingQueue();
+  const bar = document.getElementById('pendingBar');
+  if (q.length > 0) {
+    bar.style.display = 'flex';
+    document.getElementById('pendingCount').innerText = q.length;
+  } else {
+    bar.style.display = 'none';
+  }
+}
 
 function playSuccessFeedback() {
   if (navigator.vibrate) navigator.vibrate([120, 60, 180]);
@@ -304,21 +369,31 @@ function assignCategoryRanks(list) {
 }
 
 function getFilteredStudents() {
+  const tf = document.getElementById('teacherSelect').value;
   const bf = document.getElementById('batchFilter').value;
   const kf = document.getElementById('bookFilter').value;
-  return students.filter(s => (bf === "ALL" || s.batch === bf) && (kf === "ALL" || (s.book || "Qaida") === kf));
+  return students.filter(s =>
+    (tf === "ALL" || (s.teacher || "Hafiz 1") === tf) &&
+    (bf === "ALL" || s.batch === bf) &&
+    (kf === "ALL" || (s.book || "Qaida") === kf)
+  );
 }
 
 function renderList() {
   assignCategoryRanks(students);
+  const tf = document.getElementById('teacherSelect').value;
   const filtered = getFilteredStudents();
   document.getElementById('countBadge').innerText = filtered.length;
+  document.getElementById('listSummary').innerText = (tf === "ALL")
+    ? `📋 Admin View: Total ${filtered.length} Students (All Teachers)`
+    : `👤 ${tf} ki Total Entries: ${filtered.length} Students`;
+
   const box = document.getElementById('studentList');
   if (filtered.length === 0) { box.innerHTML = '<small style="color:#666;">Is filter mein koi record nahi mila.</small>'; return; }
-  box.innerHTML = filtered.map(s => `
+  box.innerHTML = filtered.map((s, idx) => `
     <div class="student-item">
-      <div><strong>${s.name}</strong> (Roll: ${s.reg}) • <span style="color:#1b5e20;font-weight:700;">${s.book}</span>${s.rank ? `<span class="badge-rank">${s.rank}</span>` : ''}<br>
-      <small style="color:#555;">Batch: ${s.batch} | Total: ${s.total}/600 (${s.perc}%) | ${s.pass ? 'PASSED' : 'FAILED'}</small></div>
+      <div><span class="sr-pill">${idx + 1}</span><strong>${s.name}</strong> (Roll: ${s.reg}) • <span style="color:#1b5e20;font-weight:700;">${s.book}</span>${s.rank ? `<span class="badge-rank">${s.rank}</span>` : ''}${tf === "ALL" ? `<span class="badge-teacher">${s.teacher || 'Hafiz 1'}</span>` : ''}<br>
+      <small style="color:#555;">Darja: ${s.darja || '-'} | Batch: ${s.batch} | Total: ${s.total}/600 (${s.perc}%) | <strong style="color:${s.pass ? '#1b5e20' : '#c62828'};">${s.pass ? 'PASSED' : 'FAILED'}</strong></small></div>
       <button class="btn-del" onclick="deleteStudent(${s.row})">Delete</button>
     </div>`).join('');
 }
@@ -326,11 +401,56 @@ function renderList() {
 async function loadFromSheet() {
   const box = document.getElementById('studentList');
   box.innerHTML = '<small style="color:#666;">Syncing with Google Sheet...</small>';
-  try { const res = await fetch(SCRIPT_URL); students = await res.json(); renderList(); }
-  catch (e) { box.innerHTML = '<small style="color:#c62828;font-weight:700;">Sync error. Tap Refresh List.</small>'; }
+  try {
+    const res = await fetch(SCRIPT_URL + "?t=" + Date.now());
+    students = await res.json();
+    renderList();
+  } catch (e) {
+    box.innerHTML = '<small style="color:#c62828;font-weight:700;">Sync error. Tap Refresh List.</small>';
+  }
+}
+
+async function postToSheet(payload) {
+  const res = await fetch(SCRIPT_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload)
+  });
+  if (!res.ok) throw new Error("Network response error");
+  const data = await res.json();
+  if (data.status !== "saved" && data.status !== "duplicate_skipped") {
+    throw new Error(data.message || "Sheet save failed");
+  }
+  return data;
+}
+
+async function syncPendingRecords() {
+  const q = getPendingQueue();
+  if (q.length === 0) return;
+  const btn = document.getElementById('syncPendingBtn');
+  btn.innerText = "Syncing..."; btn.disabled = true;
+  const remaining = [];
+  for (let item of q) {
+    try { await postToSheet(item); }
+    catch (e) { remaining.push(item); }
+  }
+  setPendingQueue(remaining);
+  btn.innerText = "⬆ Sync Pending Now"; btn.disabled = false;
+  if (remaining.length === 0) {
+    playSuccessFeedback();
+    showPopup("✅", "All Pending Synced!", "Saari bachi hui entries Google Sheet mein pakka save ho gayi hain.");
+  } else {
+    alert(remaining.length + " entry abhi bhi sync nahi hui. Internet check karke dobara Sync Pending Now dabayein.");
+  }
+  await loadFromSheet();
 }
 
 async function saveStudent() {
+  const selectedTeacher = document.getElementById('teacherSelect').value;
+  if (selectedTeacher === "ALL") {
+    alert("Entry save karne se pehle upar apna ID (Hafiz 1 se Hafiz 5) chunein!");
+    return;
+  }
   const name = document.getElementById('stName').value.trim();
   const father = document.getElementById('stFather').value.trim();
   const reg = document.getElementById('stReg').value.trim();
@@ -344,32 +464,40 @@ async function saveStudent() {
   const finalRemark = customRem || getAutoRomanRemark(r.pass, r.perc);
 
   const payload = {
-    action: "save", entryId: "ID_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
-    name, father, reg, darja: document.getElementById('stDarja').value.trim(),
-    batch: document.getElementById('stBatch').value, date: fmtDate,
-    book: document.getElementById('sub1Book').value, marks, total: r.total, perc: r.perc,
-    pass: r.pass, grade: r.grade, promoted: document.getElementById('stPromoted').value.trim(),
+    action: "save",
+    entryId: "ID_" + Date.now() + "_" + Math.floor(Math.random() * 10000),
+    teacher: selectedTeacher,
+    name, father, reg,
+    darja: document.getElementById('stDarja').value,
+    batch: document.getElementById('stBatch').value,
+    date: fmtDate,
+    book: document.getElementById('sub1Book').value,
+    marks, total: r.total, perc: r.perc,
+    pass: r.pass, grade: r.grade,
+    promoted: "",
     remarks: finalRemark
   };
   saveToLocalStorage(payload);
-  const btn = document.getElementById('saveBtn'); btn.innerText = "Saving..."; btn.disabled = true;
+  const btn = document.getElementById('saveBtn'); btn.innerText = "Saving to Sheet..."; btn.disabled = true;
   try {
-    await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(payload) });
-    ['stName','stFather','stReg','stDarja','stPromoted','stRemarks','m1','m2','m3','m4','m5','m6'].forEach(id => document.getElementById(id).value = '');
+    await postToSheet(payload);
+    ['stName','stFather','stReg','stRemarks','m1','m2','m3','m4','m5','m6'].forEach(id => document.getElementById(id).value = '');
     calcResult(); playSuccessFeedback();
-    showPopup("✅", "Saved Successfully!", `<strong>${name}</strong> (Roll: ${reg})<br>Kitaab: <strong>${payload.book}</strong> | Total: <strong>${r.total}/600</strong>`);
+    showPopup("✅", "Google Sheet Mein Save Ho Gaya!", `<strong>${name}</strong> (Roll: ${reg})<br>Entry By: <strong>${selectedTeacher}</strong> | Darja: <strong>${payload.darja}</strong><br>Total: <strong>${r.total}/600</strong> (${r.pass ? 'PASSED' : 'FAILED'})`);
     await loadFromSheet();
   } catch (e) {
-    playSuccessFeedback();
-    showPopup("⚠️", "Saved in Mobile Only!", `<strong>${name}</strong> mobile mein save ho gaya hai, par internet slow hone se Google Sheet mein nahi gaya.`);
+    const q = getPendingQueue(); q.push(payload); setPendingQueue(q);
+    ['stName','stFather','stReg','stRemarks','m1','m2','m3','m4','m5','m6'].forEach(id => document.getElementById(id).value = '');
+    calcResult(); playSuccessFeedback();
+    showPopup("⚠️", "Net Slow — Pending Mein Save Hua!", `<strong>${name}</strong> phone mein safe save ho gaya hai, par internet slow hone se abhi Google Sheet mein nahi gaya.<br><br>Thodi der baad upar peele box mein <strong>"Sync Pending Now"</strong> dabakar sheet mein bhej dein.`);
   } finally { btn.innerText = "+ Save to Sheet"; btn.disabled = false; }
 }
 
 function downloadMobileCSV() {
   const list = getLocalRecords();
   if (list.length === 0) { alert("Abhi tak is mobile par koi record save nahi hua hai."); return; }
-  const headers = ["Entry ID","Student Name","Father Name","Roll No","Darja","Batch","Exam Date","Kitaab","Sub1 Marks","Hifz-e-Surah","Deeniyat","Urdu","Makhraj","Masnoon Duayein","Total","Percentage","Status","Grade","Promoted To","Remarks"];
-  const rows = list.map(s => [s.entryId,s.name,s.father,s.reg,s.darja,s.batch,s.date,s.book,s.marks[0],s.marks[1],s.marks[2],s.marks[3],s.marks[4],s.marks[5],s.total,s.perc,s.pass?"PASSED":"FAILED",s.grade,s.promoted,s.remarks].map(v => `"${String(v||'').replace(/"/g,'""')}"`).join(","));
+  const headers = ["Entry ID","Entry By","Student Name","Father Name","Roll No","Darja","Batch","Exam Date","Kitaab","Sub1 Marks","Hifz-e-Surah","Deeniyat","Urdu","Makhraj","Masnoon Duayein","Total","Percentage","Status","Grade","Remarks"];
+  const rows = list.map(s => [s.entryId,s.teacher,s.name,s.father,s.reg,s.darja,s.batch,s.date,s.book,s.marks[0],s.marks[1],s.marks[2],s.marks[3],s.marks[4],s.marks[5],s.total,s.perc,s.pass?"PASSED":"FAILED",s.grade,s.remarks].map(v => `"${String(v||'').replace(/"/g,'""')}"`).join(","));
   const link = document.createElement("a");
   link.href = encodeURI("data:text/csv;charset=utf-8," + [headers.join(","), ...rows].join("\n"));
   link.download = "Madarsa_Mobile_Backup_" + new Date().toISOString().slice(0,10) + ".csv";
@@ -378,14 +506,19 @@ function downloadMobileCSV() {
 
 async function deleteStudent(row) {
   if (!confirm("Kya aap is student ka record Google Sheet se delete karna chahte hain?")) return;
-  try { await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "delete", row }) }); await loadFromSheet(); }
-  catch (e) { alert("Delete karne mein error aaya."); }
+  try {
+    await fetch(SCRIPT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "delete", row })
+    });
+    await loadFromSheet();
+  } catch (e) { alert("Delete karne mein error aaya."); }
 }
 
-function getRoyalSealSVG(pass) {
-  const mainCol = pass ? "#1b5e20" : "#b71c1c";
-  const goldCol = pass ? "#b28738" : "#b71c1c";
-  const statusTxt = pass ? "PASSED" : "FAILED";
+function getRoyalPassSealSVG() {
+  const mainCol = "#1b5e20";
+  const goldCol = "#b28738";
   let teeth = "";
   for (let i = 0; i < 36; i++) {
     const a = (i * 10) * Math.PI / 180;
@@ -401,7 +534,7 @@ function getRoyalSealSVG(pass) {
     <text x="60" y="31" text-anchor="middle" font-size="7.2" font-weight="800" fill="${goldCol}" letter-spacing="0.6">GARIB NAWAZ</text>
     <text x="60" y="40" text-anchor="middle" font-size="6.5" font-weight="800" fill="${mainCol}" letter-spacing="0.4">ISLAMIC CENTRE</text>
     <line x1="20" y1="46" x2="100" y2="46" stroke="${mainCol}" stroke-width="1.8"/>
-    <text x="60" y="66" text-anchor="middle" font-size="18.5" font-weight="900" fill="${mainCol}" letter-spacing="1.2">${statusTxt}</text>
+    <text x="60" y="66" text-anchor="middle" font-size="18.5" font-weight="900" fill="${mainCol}" letter-spacing="1.2">PASSED</text>
     <line x1="20" y1="73" x2="100" y2="73" stroke="${mainCol}" stroke-width="1.8"/>
     <text x="60" y="84" text-anchor="middle" font-size="7.2" font-weight="800" fill="${mainCol}" letter-spacing="0.6">ANNUAL EXAM 2026</text>
     <text x="60" y="96" text-anchor="middle" font-size="8.5" font-weight="900" fill="${goldCol}">★ ★ ★</text>
@@ -424,11 +557,12 @@ function buildCardHTML(s, bgSrc) {
   const rowsHTML = subs.map((subName, idx) => {
     const m = s.marks[idx] || 0;
     const displaySub = (idx === 0) ? subName : "";
+    const isSubPass = m >= 33;
     return `<tr>
       <td class="col-sub">${displaySub}</td>
       <td class="col-max">100</td>
       <td class="col-obt">${m}</td>
-      <td class="col-sts">${m >= 33 ? "PASS" : "FAIL"}</td>
+      <td class="col-sts ${isSubPass ? '' : 'sts-fail'}">${isSubPass ? "PASS" : "FAIL"}</td>
     </tr>`;
   }).join('');
 
@@ -450,16 +584,15 @@ function buildCardHTML(s, bgSrc) {
         <td class="col-sub"></td>
         <td class="col-max">600</td>
         <td class="col-obt">${s.total} (${s.perc}%)</td>
-        <td class="col-sts">${s.pass ? 'PASSED' : 'FAILED'}</td>
+        <td class="col-sts ${s.pass ? '' : 'total-fail'}">${s.pass ? 'PASSED' : 'FAILED'}</td>
       </tr>
     </table>
 
     <div class="rc-text pos-grade">${s.grade}</div>
-    <div class="rc-text pos-promoted">${s.promoted}</div>
     <div class="rc-text pos-remarks">${rem}</div>
 
-    <div class="svg-seal-box">${getRoyalSealSVG(s.pass)}</div>
-    ${s.rank ? `<div class="svg-rank-box">${getRankMedalSVG(s.rank, s.book)}</div>` : ''}
+    ${s.pass ? `<div class="svg-seal-box">${getRoyalPassSealSVG()}</div>` : ''}
+    ${(s.pass && s.rank) ? `<div class="svg-rank-box">${getRankMedalSVG(s.rank, s.book)}</div>` : ''}
   </div>`;
 }
 
@@ -478,8 +611,10 @@ function printResults() {
   setTimeout(() => { window.print(); }, 250);
 }
 
+initTeacherSelection();
 preloadCardTemplate();
 updateLocalBadge();
+updatePendingBar();
 loadFromSheet();
 </script>
 </body>
